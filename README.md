@@ -10,13 +10,13 @@ Work in progress. Nothing is published yet.
 |---|---|
 | `posts/fr`, `posts/en` | LinkedIn posts (mostly French) |
 | `articles/fr`, `articles/en` | Blog articles |
-| `kit/` | Reusable patterns, once they exist |
+| `kit/` | Reusable patterns, with fictional examples: [`adr-validator`](kit/adr-validator/) |
 | `docs/style-guide.md` | Writing style guide (French) |
 | `tools/lint_style.py` | Style linter run in CI on `posts/` and `articles/` |
 
 ## Checks
 
-Every pull request runs the style linter, its unit tests, a negative probe that must be rejected (`tests/fixtures/tics.md`), and a Gitleaks scan of the full history. `main` only moves through pull requests.
+Every pull request runs the style linter, its unit tests, a negative probe that must be rejected (`tests/fixtures/tics.md`), and a Gitleaks scan of the full history. Each pattern in `kit/` has its own tests and negative probe (`.github/workflows/kit.yml`). `main` only moves through pull requests.
 
 ```sh
 python -m unittest discover -s tests

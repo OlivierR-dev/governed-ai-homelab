@@ -1,0 +1,55 @@
+name: Kit checks
+
+# Checks the reusable patterns under kit/, on every pull request and every
+# push to main.
+#
+# adr-validator, three steps, all required:
+#   1. the validator's own unit tests;
+#   2. the negative probe: tests/fixtures/broken/ MUST be rejected with exit
+#      code 1. Any other code (0 = accepted, 2 = crash or nothing found) fails
+#      the job, so a validator that stops detecting anything cannot pass;
+#   3. the example records must be valid.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: kit-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+jobs:
+  adr-validator:
+    name: adr-validator
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: kit/adr-validator
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Negative probe (the broken corpus must be rejected)
+        run: |
+          set +e
+          python validate_adr.py tests/fixtures/broken
+          rc=$?
+          set -e
+          if [ "$rc" -ne 1 ]; then
+            echo "::error::the negative probe returned $rc instead of 1: the validator is not doing its job"
+            exit 1
+          fi
+          echo "Negative probe rejected, as expected."
+
+      - name: Example records are valid
+        run: python validate_adr.py examples
