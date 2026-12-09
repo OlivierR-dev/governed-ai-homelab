@@ -12,6 +12,10 @@ name: Kit checks
 #
 # agents-md, same three steps for the task report checker: unit tests, the
 # bad report MUST be rejected with exit code 1, the example report must pass.
+#
+# label-gate, same idea: unit tests, every input under tests/fixtures/refused/
+# MUST be refused with exit code 1 (and there must be at least one), the
+# eligible example must pass.
 
 on:
   pull_request:
@@ -87,3 +91,42 @@ jobs:
 
       - name: Example report is consistent with its diff
         run: python check_report.py examples/report.md examples/changed-files.txt
+
+  label-gate:
+    name: label-gate
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: kit/label-gate
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Negative probe (every refused input must be refused)
+        run: |
+          count=0
+          for input in tests/fixtures/refused/*.json; do
+            set +e
+            python gate.py "$input"
+            rc=$?
+            set -e
+            if [ "$rc" -ne 1 ]; then
+              echo "::error::$input returned $rc instead of 1: the gate is not doing its job"
+              exit 1
+            fi
+            count=$((count + 1))
+          done
+          if [ "$count" -eq 0 ]; then
+            echo "::error::no refused input found: the probe checked nothing"
+            exit 1
+          fi
+          echo "$count refused inputs rejected, as expected."
+
+      - name: Eligible example passes
+        run: python gate.py examples/eligible.json
