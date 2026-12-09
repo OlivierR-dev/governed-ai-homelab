@@ -10,7 +10,7 @@ Work in progress. Reusable patterns are in `kit/`; posts and articles come next.
 |---|---|
 | `posts/fr`, `posts/en` | LinkedIn posts (mostly French) |
 | `articles/fr`, `articles/en` | Blog articles |
-| `kit/` | Reusable patterns, with fictional examples: [`adr-validator`](kit/adr-validator/), [`agents-md`](kit/agents-md/), [`label-gate`](kit/label-gate/) |
+| `kit/` | Reusable patterns, with fictional examples: [`adr-validator`](kit/adr-validator/), [`agents-md`](kit/agents-md/), [`label-gate`](kit/label-gate/), [`collector-agent`](kit/collector-agent/) |
 | `docs/style-guide.md` | Writing style guide (French) |
 | `tools/lint_style.py` | Style linter run in CI on `posts/` and `articles/` |
 
