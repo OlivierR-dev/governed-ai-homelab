@@ -2,7 +2,7 @@
 
 Notes, posts and articles on running AI agents in a homelab where mistakes are not free: governance, verifiable decision records, fail-closed checks, separated agent roles, review.
 
-Work in progress. The first reusable pattern is in `kit/`; posts and articles come next.
+Work in progress. Reusable patterns are in `kit/`; posts and articles come next.
 
 ## Layout
 
@@ -10,7 +10,7 @@ Work in progress. The first reusable pattern is in `kit/`; posts and articles co
 |---|---|
 | `posts/fr`, `posts/en` | LinkedIn posts (mostly French) |
 | `articles/fr`, `articles/en` | Blog articles |
-| `kit/` | Reusable patterns, with fictional examples: [`adr-validator`](kit/adr-validator/), [`agents-md`](kit/agents-md/) |
+| `kit/` | Reusable patterns, with fictional examples: [`adr-validator`](kit/adr-validator/), [`agents-md`](kit/agents-md/), [`label-gate`](kit/label-gate/) |
 | `docs/style-guide.md` | Writing style guide (French) |
 | `tools/lint_style.py` | Style linter run in CI on `posts/` and `articles/` |
 

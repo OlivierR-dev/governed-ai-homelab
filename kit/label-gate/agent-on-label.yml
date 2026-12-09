@@ -1,0 +1,95 @@
+# Example workflow: start a coding agent when a maintainer labels an issue.
+#
+# This file is a template. It lives in kit/, not in .github/workflows/, so it
+# never runs in this repository. Copy it, keep gate.py next to it, and replace
+# the last step with the real agent invocation.
+#
+# Every guarantee is in this file or in gate.py, none in the agent's prompt:
+#   - which event starts it, which label, from whom: the job condition, then
+#     gate.py on the issue as the API returns it at run time;
+#   - one run per issue: the concurrency group, then the lock label;
+#   - what the agent may touch: its job permissions, not its instructions.
+# The agent job runs only on an explicit "eligible". A crash, a timeout or an
+# empty output leaves it skipped: the gate fails closed.
+
+name: Agent on labelled issue
+
+on:
+  issues:
+    types: [labeled]
+
+permissions: {}
+
+concurrency:
+  group: agent-issue-${{ github.event.issue.number }}
+  cancel-in-progress: false
+
+jobs:
+  gate:
+    # First barrier, evaluated before a runner even starts: the trigger
+    # label, on an open issue that is not a pull request, added by a person.
+    if: >-
+      github.event.label.name == 'agent-ok' &&
+      github.event.issue.pull_request == null &&
+      github.event.issue.state == 'open' &&
+      github.event.sender.type == 'User'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+    outputs:
+      eligible: ${{ steps.decide.outputs.eligible }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      ISSUE: ${{ github.event.issue.number }}
+      SENDER: ${{ github.event.sender.login }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          sparse-checkout: kit/label-gate
+
+      # Second barrier, on fresh data: the payload is a snapshot taken when
+      # the label was added, the API says what is true now (lock included).
+      - name: Collect the facts
+        run: |
+          gh api "repos/$REPO/issues/$ISSUE" > issue.json
+          permission=$(gh api "repos/$REPO/collaborators/$SENDER/permission" --jq .permission)
+          jq -n --slurpfile event "$GITHUB_EVENT_PATH" --slurpfile issue issue.json \
+             --arg permission "$permission" \
+             '{event: $event[0], issue: $issue[0], sender_permission: $permission}' > gate-input.json
+
+      - name: Decide
+        id: decide
+        run: |
+          set +e
+          python kit/label-gate/gate.py gate-input.json
+          rc=$?
+          set -e
+          case "$rc" in
+            0) echo "eligible=true" >> "$GITHUB_OUTPUT" ;;
+            1) echo "eligible=false" >> "$GITHUB_OUTPUT" ;;
+            *) echo "::error::the gate could not decide (exit $rc)"; exit 1 ;;
+          esac
+
+      - name: Take the lock
+        if: steps.decide.outputs.eligible == 'true'
+        run: gh issue edit "$ISSUE" --repo "$REPO" --add-label agent-working
+
+  agent:
+    needs: gate
+    if: needs.gate.outputs.eligible == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    # The agent can push a branch and open a pull request. It cannot merge:
+    # branch protection on main requires a human review and green checks.
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Run the agent
+        env:
+          ISSUE: ${{ github.event.issue.number }}
+        run: echo "Replace this step with the agent invocation, scoped to issue #$ISSUE."

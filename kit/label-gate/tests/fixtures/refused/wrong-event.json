@@ -1,0 +1,30 @@
+{
+  "event": {
+    "action": "opened",
+    "label": {
+      "name": "agent-ok"
+    },
+    "issue": {
+      "number": 42
+    },
+    "sender": {
+      "login": "example-maintainer",
+      "type": "User"
+    }
+  },
+  "issue": {
+    "number": 42,
+    "state": "open",
+    "title": "Parser raises on an empty file",
+    "labels": [
+      {
+        "name": "agent-ok"
+      },
+      {
+        "name": "bug"
+      }
+    ],
+    "body": "## Goal\n\nAn empty input file makes the parser raise.\n\n## Done when\n\n<!-- Each criterion is checkable by a command. -->\n\n- [ ] `python -m unittest tests.test_parser` passes, including a new test for an empty file\n\n## Out of scope\n\nThe file format itself.\n"
+  },
+  "sender_permission": "admin"
+}
