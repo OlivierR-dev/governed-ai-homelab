@@ -9,6 +9,9 @@ name: Kit checks
 #      code 1. Any other code (0 = accepted, 2 = crash or nothing found) fails
 #      the job, so a validator that stops detecting anything cannot pass;
 #   3. the example records must be valid.
+#
+# agents-md, same three steps for the task report checker: unit tests, the
+# bad report MUST be rejected with exit code 1, the example report must pass.
 
 on:
   pull_request:
@@ -53,3 +56,34 @@ jobs:
 
       - name: Example records are valid
         run: python validate_adr.py examples
+
+  agents-md:
+    name: agents-md
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: kit/agents-md
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Negative probe (the bad report must be rejected)
+        run: |
+          set +e
+          python check_report.py tests/fixtures/bad-report.md tests/fixtures/bad-changed-files.txt
+          rc=$?
+          set -e
+          if [ "$rc" -ne 1 ]; then
+            echo "::error::the negative probe returned $rc instead of 1: the checker is not doing its job"
+            exit 1
+          fi
+          echo "Negative probe rejected, as expected."
+
+      - name: Example report is consistent with its diff
+        run: python check_report.py examples/report.md examples/changed-files.txt
