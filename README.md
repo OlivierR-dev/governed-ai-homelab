@@ -2,7 +2,7 @@
 
 Notes, posts and articles on running AI agents in a homelab where mistakes are not free: governance, verifiable decision records, fail-closed checks, separated agent roles, review.
 
-Work in progress. Nothing is published yet.
+Work in progress. The first reusable pattern is in `kit/`; posts and articles come next.
 
 ## Layout
 
