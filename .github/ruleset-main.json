@@ -25,7 +25,11 @@
         "strict_required_status_checks_policy": false,
         "required_status_checks": [
           { "context": "lint" },
-          { "context": "gitleaks" }
+          { "context": "gitleaks" },
+          { "context": "adr-validator" },
+          { "context": "agents-md" },
+          { "context": "label-gate" },
+          { "context": "collector-agent" }
         ]
       }
     }
