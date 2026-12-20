@@ -1,0 +1,11 @@
+# Keeps the SHA-pinned actions current. Grouped and monthly: one pull
+# request at a time, reviewed and merged like any other.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]
