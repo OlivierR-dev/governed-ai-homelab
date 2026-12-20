@@ -9,10 +9,11 @@ Work in progress. Reusable patterns are in `kit/`; posts and articles come next.
 | Path | Content |
 |---|---|
 | `posts/fr`, `posts/en` | LinkedIn posts (mostly French) |
-| `articles/fr`, `articles/en` | Blog articles |
+| `articles/fr`, `articles/en` | Blog articles, also published as a site: [olivierr-dev.github.io/governed-ai-homelab](https://olivierr-dev.github.io/governed-ai-homelab/) |
 | `kit/` | Reusable patterns, with fictional examples: [`adr-validator`](kit/adr-validator/), [`agents-md`](kit/agents-md/), [`label-gate`](kit/label-gate/), [`collector-agent`](kit/collector-agent/), [`review-protocol`](kit/review-protocol/) |
 | `docs/style-guide.md` | Writing style guide (French) |
 | `tools/lint_style.py` | Style linter run in CI on `posts/` and `articles/` |
+| `_config.yml`, `index.md` | GitHub Pages site: articles only, built on every pull request (`.github/workflows/pages.yml`) |
 
 ## Checks
 
