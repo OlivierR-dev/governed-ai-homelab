@@ -17,7 +17,7 @@ Work in progress. Reusable patterns are in `kit/`; posts and articles come next.
 
 ## Checks
 
-Every pull request runs the style linter, its unit tests, a negative probe that must be rejected (`tests/fixtures/tics.md`), and a Gitleaks scan of the full history. Each pattern in `kit/` that ships code has its own tests and negative probe (`.github/workflows/kit.yml`). All of these checks are required: `main` only moves through pull requests that pass them (`.github/ruleset-main.json`).
+Every pull request runs the style linter, its unit tests, a negative probe that must be rejected (`tests/fixtures/tics.md`), and a Gitleaks scan of the full history. Each pattern in `kit/` that ships code has its own tests and negative probe (`.github/workflows/kit.yml`). The site build (`.github/workflows/pages.yml`) runs too, so an article that breaks the site cannot be merged. All of these checks are required: `main` only moves through pull requests that pass them (`.github/ruleset-main.json`).
 
 ```sh
 python -m unittest discover -s tests
