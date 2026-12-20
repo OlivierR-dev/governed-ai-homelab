@@ -1,0 +1,41 @@
+# GitHub Pages site: renders articles/ as a small blog.
+# Built by .github/workflows/pages.yml with actions/jekyll-build-pages, which
+# uses the same Jekyll, theme and default plugins as GitHub Pages itself.
+#
+# Articles stay plain Markdown, with no front matter: the default plugins
+# take the page title from the first heading (and strip it from the body, so
+# the theme does not print it twice).
+#
+# Caution: every published file goes through Liquid. A literal "{%" in an
+# article breaks the build (the Site check fails on its pull request), and a
+# literal "{{ ... }}" renders as an empty string without any error. Put such
+# text in a code block wrapped in {% raw %} ... {% endraw %}.
+
+title: Governed AI homelab
+description: >-
+  Running AI agents where mistakes are not free: verifiable decisions,
+  fail-closed checks, separated roles, review.
+lang: fr
+url: https://olivierr-dev.github.io
+baseurl: /governed-ai-homelab
+theme: minima
+
+titles_from_headings:
+  strip_title: true
+
+# Only the index in the top menu, not every article.
+header_pages:
+  - index.md
+
+# The site publishes articles only. Everything else stays readable on GitHub.
+exclude:
+  - CLAUDE.md
+  - CONTRIBUTING.md
+  - LICENSE
+  - README.md
+  - SECURITY.md
+  - docs/
+  - kit/
+  - posts/
+  - tests/
+  - tools/
