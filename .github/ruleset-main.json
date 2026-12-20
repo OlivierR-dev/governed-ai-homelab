@@ -29,7 +29,8 @@
           { "context": "adr-validator" },
           { "context": "agents-md" },
           { "context": "label-gate" },
-          { "context": "collector-agent" }
+          { "context": "collector-agent" },
+          { "context": "site-build" }
         ]
       }
     }
