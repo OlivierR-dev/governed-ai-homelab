@@ -5,6 +5,7 @@ Implements section 4 of docs/style-guide.md. Standard library only.
 
 Blocking rules (exit code 1):
   dash                  em dash or en dash
+  semicolon             semicolon (HTML entities such as &amp; are ignored)
   announcement          announcement / wrap-up formulas from the guide
   inflated-word         inflated vocabulary from the guide
   emoji-line-start      emoji at the start of a line or list item
@@ -85,6 +86,8 @@ INFLATED_RE = [
 ]
 
 DASH_RE = re.compile("[—–]")
+SEMICOLON_RE = re.compile(";")
+HTML_ENTITY_RE = re.compile(r"&#?\w+;")
 MULTI_PUNCT_RE = re.compile(r"!!|\?\?|\?!|!\?")
 EMOJI_CLASS = (
     "[\U0001F000-\U0001FAFF"  # pictographs, emoticons, transport, symbols
@@ -190,6 +193,8 @@ def lint_text(text: str, path: str = "<text>", kind: Optional[str] = None) -> Li
     for number, line in enumerate(lines, 1):
         for match in DASH_RE.finditer(line):
             add(number, BLOCKING, "dash", f"dash {match.group(0)!r}: use a comma, a parenthesis or a full stop")
+        for _ in SEMICOLON_RE.finditer(HTML_ENTITY_RE.sub("", line)):
+            add(number, BLOCKING, "semicolon", "semicolon: split into two sentences, or use a comma")
         for label, rx in ANNOUNCEMENT_RE:
             if rx.search(line):
                 add(number, BLOCKING, "announcement", f"announcement formula: {label!r}")

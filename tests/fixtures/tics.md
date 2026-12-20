@@ -14,7 +14,7 @@ Spoiler : ça marche. Plot twist : encore mieux. Et c'est là que tout bascule. 
 
 Incroyable !! Vraiment ?? Sérieusement ?! Et alors !?
 
-Le résultat est là, de 2024 à 2025 – sans exception.
+Le résultat est là, de 2024 à 2025 – sans exception ; et pour longtemps.
 
 En résumé, et ça change tout. Au final, ce qu'il faut retenir : rien.
 
