@@ -27,6 +27,21 @@ titles_from_headings:
 header_pages:
   - index.md
 
+# Link previews (LinkedIn and others) read the page description. Without
+# this, a French article would show the English site description.
+defaults:
+  - scope:
+      path: articles/fr
+    values:
+      description: >-
+        Des agents d'IA dans un homelab où l'erreur coûte cher : décisions
+        vérifiables, contrôles qui échouent fermé, rôles séparés, relecture.
+      lang: fr
+  - scope:
+      path: articles/en
+    values:
+      lang: en
+
 # The site publishes articles only. Everything else stays readable on GitHub.
 exclude:
   - CLAUDE.md
