@@ -14,7 +14,7 @@ import lint_style  # noqa: E402
 
 FIXTURE = ROOT / "tests" / "fixtures" / "tics.md"
 
-BLOCKING_RULES = {"dash", "announcement", "inflated-word", "emoji-line-start", "multiple-punctuation"}
+BLOCKING_RULES = {"dash", "semicolon", "announcement", "inflated-word", "emoji-line-start", "multiple-punctuation"}
 WARNING_RULES = {"rhetorical-question", "short-paragraphs", "parentheses"}
 
 CLEAN = (
@@ -76,6 +76,14 @@ class CleanText(unittest.TestCase):
 class BlockingRules(unittest.TestCase):
     def check(self, text, rule):
         self.assertIn(rule, rules(lint_style.lint_text(text), lint_style.BLOCKING), text)
+
+    def test_semicolon(self):
+        self.check("Une phrase ; une autre.", "semicolon")
+        self.check("Une phrase; une autre.", "semicolon")
+
+    def test_semicolon_ignores_entities_and_code(self):
+        findings = lint_style.lint_text("Tom &amp; Jerry, &#233;t&eacute;.\n\nEt `a; b` en ligne.\n")
+        self.assertNotIn("semicolon", rules(findings))
 
     def test_em_and_en_dash(self):
         self.check("Un mot — un autre.", "dash")

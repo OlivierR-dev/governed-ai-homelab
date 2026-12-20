@@ -46,6 +46,7 @@ Repère : le ton de ma réponse à l'installateur de clim (courtois, précis, un
 Ces tournures sonnent IA ou consultant. À bannir :
 
 - Le tiret cadratin (—) et le demi-cadratin (–) en incise. Utiliser la virgule, la parenthèse ou le point.
+- Le point-virgule. Couper en deux phrases, ou mettre une virgule.
 - Les fins de paragraphe en formule : « Pas X. Y. », « C'est tout. », « Et ça change tout. », « Simple. Efficace. »
 - La question rhétorique suivie de sa réponse : « Le résultat ? Une CI verte. », « Pourquoi ? Parce que... »
 - Les paragraphes d'une ligne posés pour l'effet.
@@ -65,6 +66,7 @@ Ces tournures sonnent IA ou consultant. À bannir :
 | Règle | Détection |
 |---|---|
 | Aucun tiret cadratin ou demi-cadratin | caractères `—` et `–` |
+| Aucun point-virgule | caractère `;`, hors code et entités HTML |
 | Aucune formule d'annonce de la liste | liste de motifs insensible à la casse (section 3) |
 | Aucun mot gonflé de la liste | liste de mots, insensible à la casse |
 | Aucun emoji en début de ligne | regex sur les plages Unicode d'emoji en début de ligne |
